@@ -1,0 +1,7 @@
+/bundle.joblib
+/champion.joblib
+/.env
+/.dvc/config
+/.dvc_storage/
+*.dvc
+/dvc.lock
