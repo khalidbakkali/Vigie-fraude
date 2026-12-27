@@ -1,0 +1,12 @@
+graine: 2026
+decoupage:
+  fin_train: "2026-05-01"   # janvier-avril : apprentissage
+  fin_valid: "2026-06-01"   # mai : choix des seuils ; juin : test
+validation_croisee: 3
+seuils:
+  rappel_moyen: 0.85        # niveau moyen : part des fraudes de mai à retrouver
+  precision_eleve: 0.65     # niveau élevé : précision visée en mai
+  precision_critique: 0.95  # niveau critique : précision visée en mai
+modeles:
+  random_forest: {n_estimators: 200, min_samples_leaf: 4}
+  xgboost: {n_estimators: 300, max_depth: 6, learning_rate: 0.05}

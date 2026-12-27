@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+.streamlit/secrets.toml
+var/
+mlruns/
+mlflow.db
+# Recréés par « dvc repro »
+/data/prepare/
+/models/
