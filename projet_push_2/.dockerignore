@@ -1,0 +1,11 @@
+.git
+.dvc/cache
+.dvc/tmp
+.venv
+**/__pycache__
+var
+mlruns
+mlflow.db
+models
+data/prepare
+.env

@@ -1,0 +1,90 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/fraude/prepare.py
+    deps:
+    - path: data/brut
+      hash: md5
+      md5: 4d0928dc4e7a68eb2187dba34ffd05b2.dir
+      size: 6289895
+      nfiles: 2
+    - path: src/fraude/config.py
+      hash: md5
+      md5: 722d6444907b5138bd149e6d70f16b97
+      size: 520
+    - path: src/fraude/data.py
+      hash: md5
+      md5: 89cd0eb9b06ec649955204c3c7e1c62f
+      size: 2525
+    - path: src/fraude/features.py
+      hash: md5
+      md5: 22319b3f84a58b4222be7f94e694c725
+      size: 2586
+    - path: src/fraude/prepare.py
+      hash: md5
+      md5: 78352937ac236ef499b035b300ada2d0
+      size: 1813
+    params:
+      params.yaml:
+        decoupage:
+          fin_train: '2026-05-01'
+          fin_valid: '2026-06-01'
+    outs:
+    - path: data/exemples/transactions_juin.csv
+      hash: md5
+      md5: 8b4f5ff3ea2024fb4d96b466f9d5f771
+      size: 884121
+    - path: data/prepare
+      hash: md5
+      md5: d4b0e99321bba77a9fd575d041b7ae0f.dir
+      size: 3709675
+      nfiles: 6
+  train:
+    cmd: python src/fraude/train.py
+    deps:
+    - path: data/prepare
+      hash: md5
+      md5: d4b0e99321bba77a9fd575d041b7ae0f.dir
+      size: 3709675
+      nfiles: 6
+    - path: src/fraude/config.py
+      hash: md5
+      md5: 722d6444907b5138bd149e6d70f16b97
+      size: 520
+    - path: src/fraude/features.py
+      hash: md5
+      md5: 22319b3f84a58b4222be7f94e694c725
+      size: 2586
+    - path: src/fraude/model.py
+      hash: md5
+      md5: f6055b6a23d2e2eb4dab8b39c669b12f
+      size: 1688
+    - path: src/fraude/train.py
+      hash: md5
+      md5: c6ee90828c5486d204937da33605e1f4
+      size: 6815
+    params:
+      params.yaml:
+        graine: 2026
+        modeles:
+          random_forest:
+            n_estimators: 200
+            min_samples_leaf: 4
+          xgboost:
+            n_estimators: 300
+            max_depth: 6
+            learning_rate: 0.05
+        seuils:
+          rappel_moyen: 0.85
+          precision_eleve: 0.65
+          precision_critique: 0.95
+        validation_croisee: 3
+    outs:
+    - path: models/model.joblib
+      hash: md5
+      md5: 25858b35e93c2fab3fd6258716a32200
+      size: 8075820
+    - path: reports/metrics.json
+      hash: md5
+      md5: f746ff289cf3479e952a7343390cfcba
+      size: 1633

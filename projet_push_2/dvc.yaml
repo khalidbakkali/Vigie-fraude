@@ -1,0 +1,34 @@
+stages:
+  prepare:
+    cmd: python src/fraude/prepare.py
+    deps:
+      - data/brut
+      - src/fraude/prepare.py
+      - src/fraude/data.py
+      - src/fraude/features.py
+      - src/fraude/config.py
+    params:
+      - decoupage
+    outs:
+      - data/prepare
+    # Fichier d'exemple pour la démonstration : juin, sans la réponse
+      - data/exemples/transactions_juin.csv:
+          cache: false
+  train:
+    cmd: python src/fraude/train.py
+    deps:
+      - data/prepare
+      - src/fraude/train.py
+      - src/fraude/features.py
+      - src/fraude/model.py
+      - src/fraude/config.py
+    params:
+      - graine
+      - validation_croisee
+      - seuils
+      - modeles
+    outs:
+      - models/model.joblib
+    metrics:
+      - reports/metrics.json:
+          cache: false
