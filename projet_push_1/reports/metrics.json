@@ -1,0 +1,18 @@
+{
+  "modele": "xgboost",
+  "pr_auc_validation": {
+    "regression_logistique": 0.5487,
+    "xgboost": 0.8353
+  },
+  "seuil": 0.0754,
+  "test": {
+    "transactions": 8297,
+    "fraudes": 122,
+    "pr_auc": 0.7479,
+    "precision": 0.5273,
+    "rappel": 0.7131,
+    "fraudes_detectees": 87,
+    "fraudes_manquees": 35,
+    "fausses_alertes": 78
+  }
+}
