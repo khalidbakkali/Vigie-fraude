@@ -4,4 +4,3 @@
 /.dvc/config
 /.dvc_storage/
 *.dvc
-/dvc.lock
